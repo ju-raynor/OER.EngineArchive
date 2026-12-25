@@ -1,0 +1,17 @@
+{
+  "builds": {
+    "250.0.0": {
+      "time": "2025-01-15T12:00:00Z",
+      "client": {
+        "win-x64": {
+          "url": "https://github.com<ВАШ_НИК_НА_GITHUB>/OER.EngineArchive/releases/download/v250.0.0/Robust.Client_win-x64.zip",
+          "sha256": "СЮДА_ВПИШЕМ_ХЕШ_АРХИВА_WINDOWS"
+        },
+        "linux-x64": {
+          "url": "https://github.com<ВАШ_НИК_НА_GITHUB>/OER.EngineArchive/releases/download/v250.0.0/Robust.Client_linux-x64.zip",
+          "sha256": "СЮДА_ВПИШЕМ_ХЕШ_АРХИВА_LINUX"
+        }
+      }
+    }
+  }
+}
