@@ -1,0 +1,59 @@
+name: Build RobustToolbox Client
+
+on:
+  workflow_dispatch:
+    inputs:
+      engine_version:
+        description: 'Точная версия движка (например: 248.0.0)'
+        required: true
+        type: string
+      robust_commit:
+        description: 'Хеш коммита или тег в space-wizards/RobustToolbox (например: v248.0.0 или 40-значный хеш)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RobustToolbox
+        uses: actions/checkout@v4
+        with:
+          repository: space-wizards/RobustToolbox
+          ref: ${{ inputs.robust_commit }}
+          submodules: recursive
+          path: RobustToolbox
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Package Client (win-x64 & linux-x64)
+        working-directory: RobustToolbox
+        run: |
+          dotnet run --project Robust.Client.Packaging -- --platform win-x64 --platform linux-x64
+
+      - name: Rename and Calculate SHA256
+        working-directory: RobustToolbox/release
+        run: |
+          mv Robust.Client_win-x64.zip ../../Robust.Client_win-x64.zip || find . -name "*win-x64*.zip" -exec mv {} ../../Robust.Client_win-x64.zip \;
+          mv Robust.Client_linux-x64.zip ../../Robust.Client_linux-x64.zip || find . -name "*linux-x64*.zip" -exec mv {} ../../Robust.Client_linux-x64.zip \;
+          cd ../..
+          echo "=== SHA256 HASHES ==="
+          sha256sum Robust.Client_win-x64.zip Robust.Client_linux-x64.zip
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.engine_version }}
+          name: RobustToolbox v${{ inputs.engine_version }}
+          files: |
+            Robust.Client_win-x64.zip
+            Robust.Client_linux-x64.zip
