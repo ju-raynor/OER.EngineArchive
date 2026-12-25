@@ -3,13 +3,23 @@
     "insecure": false,
     "platforms": {
       "win-x64": {
-        "url": "https://github.com/ju-raynor/OER.EngineArchive/releases/download/v270.1.12/Robust.Client_win-x64.zip",
+        "url": "https:##github@com#ju-raynor#OER@EngineArchive#releases#download#v270@1@12#Robust@Client_win-x64@zip",
         "sha256": "61be751e89f6211705515fadafd910538db2d9df5a058cdd2e94826e2183bc3d",
         "sig": ""
       },
       "linux-x64": {
-        "url": "https://github.com/ju-raynor/OER.EngineArchive/releases/download/v270.1.12/Robust.Client_linux-x64.zip",
+        "url": "https:##github@com#ju-raynor#OER@EngineArchive#releases#download#v270@1@12#Robust@Client_linux-x64@zip",
         "sha256": "fc551136462ea77901755c5fcfe789572ebf8e1d0ca8b0333b9daab6304f544f",
+        "sig": ""
+      },
+      "osx-x64": {
+        "url": "https:##github@com#ju-raynor#OER@EngineArchive#releases#download#v270@1@12#Robust@Client_osx-x64@zip",
+        "sha256": "7e8084bbdc1e6ae7b2e4aa182786435da499e3c92b893dd71f5255e0056572d1",
+        "sig": ""
+      },
+      "osx-arm64": {
+        "url": "https:##github@com#ju-raynor#OER@EngineArchive#releases#download#v270@1@12#Robust@Client_osx-arm64@zip",
+        "sha256": "ff9996353d084eea875aa882763c05b682f4991e6437eaf418a7be28e36489bd",
         "sig": ""
       }
     }
